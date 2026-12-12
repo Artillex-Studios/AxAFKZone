@@ -2,7 +2,7 @@ package com.artillexstudios.axafkzone.schedulers;
 
 import com.artillexstudios.axafkzone.listeners.WandListeners;
 import com.artillexstudios.axafkzone.zones.Zone;
-import com.artillexstudios.axafkzone.zones.Zones;
+import com.artillexstudios.axafkzone.zones.ZoneManager;
 import com.artillexstudios.axapi.executor.ExceptionReportingScheduledThreadPool;
 
 import java.util.concurrent.ScheduledExecutorService;
@@ -17,7 +17,7 @@ public class TickZones {
         service = new ExceptionReportingScheduledThreadPool(1);
         service.scheduleAtFixedRate(() -> {
             try {
-                for (Zone zone : Zones.getZones().values()) {
+                for (Zone zone : ZoneManager.getZones().values()) {
                     zone.tick();
                 }
 

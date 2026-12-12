@@ -4,7 +4,7 @@ import com.artillexstudios.axafkzone.listeners.WandListeners;
 import com.artillexstudios.axafkzone.selection.Selection;
 import com.artillexstudios.axafkzone.utils.FileUtils;
 import com.artillexstudios.axafkzone.zones.Zone;
-import com.artillexstudios.axafkzone.zones.Zones;
+import com.artillexstudios.axafkzone.zones.ZoneManager;
 import org.bukkit.entity.Player;
 
 import java.util.Collections;
@@ -16,7 +16,7 @@ public enum Create {
     INSTANCE;
 
     public void execute(Player sender, String name) {
-        Zone zone = Zones.getZoneByName(name);
+        Zone zone = ZoneManager.getZoneByName(name);
         if (zone != null) {
             MESSAGEUTILS.sendLang(sender, "zone.already-exists", Collections.singletonMap("%name%", name));
             return;

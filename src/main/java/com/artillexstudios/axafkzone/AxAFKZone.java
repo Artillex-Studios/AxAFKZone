@@ -3,15 +3,15 @@ package com.artillexstudios.axafkzone;
 import com.artillexstudios.axafkzone.commands.CommandManager;
 import com.artillexstudios.axafkzone.listeners.WandListeners;
 import com.artillexstudios.axafkzone.listeners.WorldListeners;
+import com.artillexstudios.axafkzone.placeholders.Placeholders;
 import com.artillexstudios.axafkzone.schedulers.TickZones;
 import com.artillexstudios.axafkzone.utils.FileUtils;
 import com.artillexstudios.axafkzone.utils.NumberUtils;
 import com.artillexstudios.axafkzone.utils.UpdateNotifier;
 import com.artillexstudios.axafkzone.zones.Zone;
-import com.artillexstudios.axafkzone.zones.Zones;
+import com.artillexstudios.axafkzone.zones.ZoneManager;
 import com.artillexstudios.axapi.AxPlugin;
 import com.artillexstudios.axapi.config.Config;
-import com.artillexstudios.axapi.executor.ThreadedQueue;
 import com.artillexstudios.axapi.libs.boostedyaml.dvs.versioning.BasicVersioning;
 import com.artillexstudios.axapi.libs.boostedyaml.settings.dumper.DumperSettings;
 import com.artillexstudios.axapi.libs.boostedyaml.settings.general.GeneralSettings;
@@ -64,6 +64,7 @@ public final class AxAFKZone extends AxPlugin {
         MESSAGEUTILS = new MessageUtils(LANG.getBackingDocument(), "prefix", CONFIG.getBackingDocument());
 
         CommandManager.load();
+        Placeholders.load();
         FileUtils.loadAll();
 
         getServer().getPluginManager().registerEvents(new WandListeners(), this);
@@ -80,7 +81,7 @@ public final class AxAFKZone extends AxPlugin {
     public void disable() {
         if (metrics != null) metrics.cancel();
         TickZones.stop();
-        for (Zone zone : Zones.getZones().values()) {
+        for (Zone zone : ZoneManager.getZones().values()) {
             zone.disable();
         }
     }
@@ -88,5 +89,7 @@ public final class AxAFKZone extends AxPlugin {
     @Override
     public void updateFlags() {
         FeatureFlags.LOGGER_NAME_FORMAT.set(LoggerNameFormat.NAMEABLE);
+        FeatureFlags.PLACEHOLDER_API_HOOK.set(true);
+        FeatureFlags.PLACEHOLDER_API_IDENTIFIER.set("axafkzone");
     }
 }

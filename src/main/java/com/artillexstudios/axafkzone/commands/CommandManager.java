@@ -3,7 +3,7 @@ package com.artillexstudios.axafkzone.commands;
 import com.artillexstudios.axafkzone.AxAFKZone;
 import com.artillexstudios.axafkzone.utils.CommandMessages;
 import com.artillexstudios.axafkzone.zones.Zone;
-import com.artillexstudios.axafkzone.zones.Zones;
+import com.artillexstudios.axafkzone.zones.ZoneManager;
 import com.artillexstudios.axapi.utils.StringUtils;
 import revxrsal.commands.bukkit.BukkitCommandActor;
 import revxrsal.commands.bukkit.BukkitCommandHandler;
@@ -28,7 +28,7 @@ public class CommandManager {
 
         handler.registerValueResolver(Zone.class, resolver -> {
             final String zoneName = resolver.popForParameter();
-            final Zone zone = Zones.getZoneByName(zoneName);
+            final Zone zone = ZoneManager.getZoneByName(zoneName);
             if (zone == null) {
                 resolver.actor().as(BukkitCommandActor.class).getSender().sendMessage(StringUtils.formatToString(CONFIG.getString("prefix") + LANG.getString("zone.not-found").replace("%name%", zoneName)));
                 throw new CommandErrorException();
@@ -37,7 +37,7 @@ public class CommandManager {
             return zone;
         });
 
-        handler.getAutoCompleter().registerParameterSuggestions(Zone.class, (args, sender, command) -> Zones.getZones().values().stream().map(Zone::getName).collect(Collectors.toList()));
+        handler.getAutoCompleter().registerParameterSuggestions(Zone.class, (args, sender, command) -> ZoneManager.getZones().values().stream().map(Zone::getName).collect(Collectors.toList()));
 
         reload();
     }

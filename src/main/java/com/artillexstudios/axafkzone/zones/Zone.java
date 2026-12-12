@@ -116,6 +116,7 @@ public class Zone {
     }
 
     private void enter(Player player) {
+        ZoneManager.setZoneOfPlayer(player, this);
         BossBar bossBar = bossbars.remove(player);
         if (bossBar != null) bossBar.remove();
 
@@ -138,6 +139,7 @@ public class Zone {
     }
 
     private void leave(Player player, Iterator<Map.Entry<Player, Integer>> it) {
+        ZoneManager.setZoneOfPlayer(player, null);
         if (player.isOnline()) {
             msg.sendLang(player, "messages.left", Map.of("%time%", TimeUtils.fancyTime(zonePlayers.get(player) * 1_000L)));
         }
